@@ -1,7 +1,74 @@
-footer {
-  margin-top: 40px;
-  border-top: 4px solid;
-  border-image-slice: 1;
-  border-image-source: linear-gradient(to left, #ff66c4, #5170ff);
-  text-align: center;
+.site-footer {
+  margin-top: 80px;
+  border-top: 1px solid var(--border);
+  background: rgba(13, 17, 23, 0.6);
+}
+
+.site-footer__inner {
+  width: var(--max-page-width);
+  margin-inline: auto;
+  padding: 48px 0 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.site-footer__brand {
+  max-width: 320px;
+}
+
+.site-footer__brand .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--fg);
+  margin-bottom: 8px;
+}
+
+.brand__mark {
+  color: var(--accent);
+  background: rgba(163, 113, 247, 0.12);
+  border: 1px solid rgba(163, 113, 247, 0.3);
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+.site-footer__brand p {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 0.9rem;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.site-footer__nav a {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+}
+.site-footer__nav a:hover {
+  color: var(--fg);
+}
+
+.site-footer__base {
+  border-top: 1px solid var(--border);
+}
+
+.site-footer__base p {
+  width: var(--max-page-width);
+  margin-inline: auto;
+  padding: 20px 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--fg-subtle);
+  margin-bottom: 0;
 }

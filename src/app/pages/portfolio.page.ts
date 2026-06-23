@@ -8,41 +8,49 @@ import { ImagePipe } from '../pipes/image.pipe';
 import { ContentService } from '../services/content.service';
 
 @Component({
-    selector: 'portfolio-page',
-    imports: [
-        AsyncPipe,
-        PageHeaderComponent,
-        PreviewCardComponent,
-        PillComponent,
-        ImagePipe,
-    ],
-    template: `
-    <blog-page-header>Portfolio</blog-page-header>
-    @for (portfolio of portfolios$ | async; track portfolio.attributes.title) {
-    <blog-preview-card
-      [title]="portfolio.attributes.title"
-      [subtitle]="portfolio.attributes.subtitle"
-      [imageUrl]="portfolio.attributes.image | image"
+  selector: 'portfolio-page',
+  imports: [
+    AsyncPipe,
+    PageHeaderComponent,
+    PreviewCardComponent,
+    PillComponent,
+    ImagePipe,
+  ],
+  template: `
+    <blog-page-header
+      eyebrow="Selected work"
+      lead="Open-source libraries, side projects and things I've shipped."
+      >Portfolio</blog-page-header
     >
-      <blog-pill>{{ portfolio.attributes.type }}</blog-pill>
-      <p>{{ portfolio.attributes.description }}</p>
 
-      @if (portfolio.attributes.url) {
-      <a class="linkbtn" href="{{ portfolio.attributes.url }}" target="_blank"
-        >View Project</a
+    <div class="grid portfolio">
+      @for (item of portfolios$ | async; track item.attributes.title) {
+      <blog-preview-card
+        [title]="item.attributes.title"
+        [subtitle]="item.attributes.description"
+        [imageUrl]="item.attributes.image | image"
+        [linkUrl]="item.attributes.url"
       >
+        @if (item.attributes.type) {
+        <blog-pill>{{ item.attributes.type }}</blog-pill>
+        }
+      </blog-preview-card>
+      } @empty {
+      <p class="empty">Nothing here yet.</p>
       }
-    </blog-preview-card>
-    }
+    </div>
   `,
-    styles: [
-        `
-      app-pill {
-        display: block;
-        margin: 20px 0;
+  styles: [
+    `
+      .portfolio {
+        width: var(--max-page-width);
+        margin: 40px auto;
+      }
+      .empty {
+        color: var(--fg-muted);
       }
     `,
-    ]
+  ],
 })
 export default class PortfolioComponent {
   private content = inject(ContentService);
