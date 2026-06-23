@@ -253,10 +253,11 @@ a.btn-ghost {
   white-space: nowrap;
 }
 
-a.tag:hover {
+a.tag[href]:hover {
   color: #fff;
   border-color: var(--accent);
   background: rgba(163, 113, 247, 0.25);
+  cursor: pointer;
 }
 
 /* ---------- Article (markdown) ---------- */
