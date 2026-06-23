@@ -5,4 +5,6 @@ export interface PostAttributes {
   image: string;
   categories: string;
   tags: string;
+  /** Canonical URL of the original publication (e.g. the Medium post). */
+  canonical?: string;
 }

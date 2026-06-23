@@ -1,6 +1,8 @@
 import { MarkdownComponent, injectContent } from '@analogjs/content';
 import { AsyncPipe, DatePipe } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, DOCUMENT, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { ImagePipe } from '../pipes/image.pipe';
 import { PillComponent } from '../components/pill/pill.component';
@@ -95,6 +97,9 @@ import { postTags, tagLink } from '../utils/tags';
   ],
 })
 export default class BlogPostComponent {
+  private doc = inject(DOCUMENT);
+  private title = inject(Title);
+
   readonly post$ = injectContent<PostAttributes>({
     param: 'slug',
     subdirectory: 'posts',
@@ -102,4 +107,28 @@ export default class BlogPostComponent {
 
   readonly tagsFor = postTags;
   readonly tagLink = tagLink;
+
+  constructor() {
+    // Set the page <title> and a canonical link (e.g. to the original Medium
+    // post) so prerendered pages carry the right SEO metadata.
+    this.post$.pipe(takeUntilDestroyed()).subscribe((post) => {
+      this.title.setTitle(`${post.attributes.title} — anglebrackets`);
+      this.setCanonical(post.attributes.canonical);
+    });
+  }
+
+  private setCanonical(href?: string): void {
+    const head = this.doc.head;
+    let link = head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!href) {
+      link?.remove();
+      return;
+    }
+    if (!link) {
+      link = this.doc.createElement('link');
+      link.setAttribute('rel', 'canonical');
+      head.appendChild(link);
+    }
+    link.setAttribute('href', href);
+  }
 }
