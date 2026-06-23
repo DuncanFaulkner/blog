@@ -14,6 +14,9 @@ describe('PreviewCardComponent', () => {
 
     fixture = TestBed.createComponent(PreviewCardComponent);
     component = fixture.componentInstance;
+    // imageUrl and title are required inputs (Angular 22 throws NG0950 if unset).
+    fixture.componentRef.setInput('imageUrl', '/images/test.svg');
+    fixture.componentRef.setInput('title', 'Test title');
     fixture.detectChanges();
   });
 

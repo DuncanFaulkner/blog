@@ -11,12 +11,40 @@ export default defineConfig(({ mode }) => ({
   resolve: {
     mainFields: ['module'],
   },
+  // Bundle @analogjs/content for SSR so the content-glob transform (which
+  // populates the content file list) also runs during the server build —
+  // otherwise injectContentFiles() returns an empty list in prerendered HTML.
+  ssr: {
+    noExternal: ['@analogjs/content'],
+  },
   plugins: [
     analog({
-      static: false,
+      static: true,
+      content: {
+        highlighter: 'prism',
+      },
       prerender: {
-        // routes: extractRoutesToPrerender(),
-        routes: ['/', '/blog', '/books', '/certifications', '/portfolio'],
+        // Crawl rendered links so derived pages (e.g. /blog/tag/:slug, linked
+        // from /tags and from card tag pills) get prerendered automatically.
+        discover: true,
+        routes: [
+          '/',
+          '/blog',
+          '/books',
+          '/portfolio',
+          '/about',
+          '/tags',
+          // Every blog post: /blog/post/<slug>
+          {
+            contentDir: '/src/content/posts',
+            transform: (file) => `/blog/post/${file.name}`,
+          },
+          // Every book: /books/<slug>
+          {
+            contentDir: '/src/content/books',
+            transform: (file) => `/books/${file.name}`,
+          },
+        ],
         sitemap: {
           host: 'https://anglebrackets.dev',
         },

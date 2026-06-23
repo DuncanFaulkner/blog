@@ -1,9 +1,10 @@
-import { injectContentFiles } from '@analogjs/content';
-import { InjectContentFilesFilterFunction } from '@analogjs/content/lib/inject-content-files';
+import {
+  injectContentFiles,
+  InjectContentFilesFilterFunction,
+} from '@analogjs/content';
 import { Injectable } from '@angular/core';
 import {
   BookAttributes,
-  CertificationAttributes,
   PortfolioAttributes,
   PostAttributes,
 } from '../models';
@@ -12,20 +13,19 @@ import {
   providedIn: 'root',
 })
 export class ContentService {
+  // NB: Analog 2.x reports content filenames as `src/content/...` (no leading
+  // slash), so match on `content/<dir>/` to stay slash-agnostic.
   private readonly postContentFn: InjectContentFilesFilterFunction<PostAttributes> =
-    (contentFile) => !!contentFile.filename.includes('/src/content/posts/');
-  readonly blogs = injectContentFiles(this.postContentFn);
+    (contentFile) => contentFile.filename.includes('content/posts/');
+  readonly blogs = injectContentFiles<PostAttributes>(this.postContentFn);
 
   private readonly booksFilterFn: InjectContentFilesFilterFunction<BookAttributes> =
-    (contentFile) => !!contentFile.filename.includes('/src/content/books/');
-  readonly books = injectContentFiles(this.booksFilterFn);
+    (contentFile) => contentFile.filename.includes('content/books/');
+  readonly books = injectContentFiles<BookAttributes>(this.booksFilterFn);
 
   private readonly portfolioFilterFn: InjectContentFilesFilterFunction<PortfolioAttributes> =
-    (contentFile) => !!contentFile.filename.includes('/src/content/portfolio/');
-  readonly portfolio = injectContentFiles(this.portfolioFilterFn);
-
-  private readonly certificationFilterFn: InjectContentFilesFilterFunction<CertificationAttributes> =
-    (contentFile) =>
-      !!contentFile.filename.includes('/src/content/certifications/');
-  readonly certification = injectContentFiles(this.certificationFilterFn);
+    (contentFile) => contentFile.filename.includes('content/portfolio/');
+  readonly portfolio = injectContentFiles<PortfolioAttributes>(
+    this.portfolioFilterFn
+  );
 }

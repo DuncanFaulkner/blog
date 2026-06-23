@@ -1,78 +1,94 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { RecentPostsComponent } from '../components/recent-posts/recent-posts.component';
 import { SocialMediaComponent } from '../components/social-media/social-media.component';
 
 @Component({
-    selector: 'blog-home',
-    imports: [RecentPostsComponent, SocialMediaComponent],
-    template: `
-    <section class="main"></section>
-    <section class="about">
-      <h1>👋🏻 Hello</h1>
-      <p>
-        Hi there! I'm Duncan, I've been a software engineer for just over two
-        decades and for the last eight years I've been working with Angular.
-        I've written several short books on Angular and Angular Material more
-        details can be found in the <a href="/books">Books</a> section, and I'm
-        hoping to publish a book on Angular later in the year.
-      </p>
-      <p>
-        There's more! I also like to share my knowledge and enthusiasm with the
-        Angular community, and have written a number of blogs posts for
-        <a href="https://medium.com/ngconf">ngconf</a> and
-        <a href="https://www.angulartraining.com/">Angular Training Company</a>.
-        I'm also the maintainer of
-        <a href="https://www.npmjs.com/package/@ngbracket/ngx-layout"
-          >&#64;ngbracket/ngx-layout</a
-        >
-        (formerly &#64;angular/flex-layout).
-      </p>
-      <p>
-        Please feel free to contact me if you want to know more about me or what
-        I'm working on. I'd love to hear from you!
-      </p>
-      <blog-social-media />
+  selector: 'blog-home',
+  imports: [RecentPostsComponent, SocialMediaComponent, RouterLink],
+  template: `
+    <section class="hero">
+      <div class="hero__inner">
+        <p class="eyebrow">Angular · TypeScript · Modern web</p>
+        <h1 class="hero__title">
+          Hi, I'm Duncan — I build applications with
+          <span class="grad">Angular</span> and write about it.
+        </h1>
+        <p class="hero__lead">
+          Three decades of software engineering, with the last ten deep in
+          Angular and Angular Material. I'm also the maintainer of
+          <a
+            class="u-link"
+            href="https://www.npmjs.com/package/@ngbracket/ngx-layout"
+            >&#64;ngbracket/ngx-layout</a
+          >
+          &nbsp;<small> (formerly &#64;angular/flex-layout)</small>. This is
+          where I share what I learn.
+        </p>
+        <div class="hero__actions">
+          <a routerLink="/blog" class="linkbtn">Read the blog →</a>
+          <a routerLink="/about" class="linkbtn btn-ghost">About me</a>
+        </div>
+        <blog-social-media />
+      </div>
     </section>
-    <section class="recent-posts">
-      <h3>Latest Post</h3>
-      <blog-recent-posts [count]="1" />
-      <a href="/blog" class="linkbtn">See All Posts</a>
+
+    <section class="latest">
+      <div class="latest__head">
+        <h2>Latest posts</h2>
+        <a routerLink="/blog" class="u-link">See all posts</a>
+      </div>
+      <blog-recent-posts [count]="3" />
     </section>
   `,
-    styles: [
-        `
-      section.main {
-        min-height: 20vh;
-        background-size: cover;
-        background-attachment: fixed;
-        background-position: center right;
+  styles: [
+    `
+      .hero {
+        border-bottom: 1px solid var(--border);
       }
-
-      section.about {
-        position: relative;
-        max-width: var(--max-page-width);
-        margin: -80px auto 0;
-        background-color: var(--color-primary);
-        padding: 0 20px 20px;
-
-        border: 10px solid;
-        border-image-slice: 1;
-        border-width: 5px;
-        border-image-source: linear-gradient(to left, #ff66c4, #5170ff);
+      .hero__inner {
+        width: var(--max-page-width);
+        margin-inline: auto;
+        padding: 96px 0 72px;
+        max-width: 860px;
       }
-
-      section.recent-posts {
-        margin: 40px auto;
-        max-width: var(--max-page-width);
+      .hero__title {
+        font-size: clamp(2.4rem, 6vw, 4rem);
+        margin: 0 0 20px;
+      }
+      .grad {
+        background: var(--brand-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero__lead {
+        font-size: 1.2rem;
+        color: var(--fg-muted);
+        max-width: 640px;
+        margin-bottom: 28px;
+      }
+      .hero__actions {
         display: flex;
-        align-items: center;
-        flex-direction: column;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-bottom: 32px;
       }
-
-      section.recent-posts app-recent-posts {
-        margin: 0 auto 20px;
+      .latest {
+        width: var(--max-page-width);
+        margin: 64px auto;
+      }
+      .latest__head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .latest__head h2 {
+        margin: 0;
       }
     `,
-    ]
+  ],
 })
 export default class HomeComponent {}
