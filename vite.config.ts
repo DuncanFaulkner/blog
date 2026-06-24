@@ -44,6 +44,11 @@ export default defineConfig(({ mode }) => ({
             contentDir: '/src/content/books',
             transform: (file) => `/books/${file.name}`,
           },
+          // Every portfolio project: /portfolio/<slug>
+          {
+            contentDir: '/src/content/portfolio',
+            transform: (file) => `/portfolio/${file.name}`,
+          },
         ],
         sitemap: {
           host: 'https://anglebrackets.dev',
