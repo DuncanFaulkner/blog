@@ -29,7 +29,7 @@ import { ContentService } from '../services/content.service';
         [title]="item.attributes.title"
         [subtitle]="item.attributes.description"
         [imageUrl]="item.attributes.image | image"
-        [linkUrl]="item.attributes.url"
+        [linkUrl]="'/portfolio/' + item.slug"
       >
         @if (item.attributes.type) {
         <blog-pill>{{ item.attributes.type }}</blog-pill>
