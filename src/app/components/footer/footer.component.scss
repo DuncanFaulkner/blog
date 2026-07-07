@@ -31,11 +31,19 @@
 }
 
 .brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
   color: var(--accent);
   background: rgba(163, 113, 247, 0.12);
   border: 1px solid rgba(163, 113, 247, 0.3);
-  padding: 2px 8px;
   border-radius: 8px;
+}
+
+.brand__mark svg {
+  display: block;
 }
 
 .site-footer__brand p {
