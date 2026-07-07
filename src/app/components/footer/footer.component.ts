@@ -10,7 +10,22 @@ import { SocialMediaComponent } from '../social-media/social-media.component';
       <div class="site-footer__inner">
         <div class="site-footer__brand">
           <a class="brand" routerLink="/">
-            <span class="brand__mark">&lt;/&gt;</span>
+            <span class="brand__mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                focusable="false"
+              >
+                <path d="M4 19 H20 M4 19 L17 6" />
+                <path d="M10.5 19 A6.5 6.5 0 0 0 8.6 14.4" stroke-width="1.9" />
+              </svg>
+            </span>
             <span>anglebrackets</span>
           </a>
           <p>Articles on Angular, TypeScript &amp; modern web engineering.</p>
