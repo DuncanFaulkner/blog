@@ -5,7 +5,7 @@ subtitle: "In this post, we will take a look at the Angular Material Form-Field 
 image: an-introduction-to-angular-material-form-fields-1.png
 categories: angular
 tags: 
-canonical: https://medium.com/ngconf/an-introduction-to-angular-material-form-fields-5828b92d3a3c
+originalUrl: https://medium.com/ngconf/an-introduction-to-angular-material-form-fields-5828b92d3a3c
 ---
 
 ### Introduction

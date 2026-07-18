@@ -5,6 +5,10 @@ export interface PostAttributes {
   image: string;
   categories: string;
   tags: string;
-  /** Canonical URL of the original publication (e.g. the Medium post). */
-  canonical?: string;
+  /**
+   * URL of the original publication (e.g. the Medium post) for attribution.
+   * NOTE: this is *not* the SEO canonical — posts self-canonicalise to their
+   * anglebrackets.dev URL so this site is the indexable source.
+   */
+  originalUrl?: string;
 }

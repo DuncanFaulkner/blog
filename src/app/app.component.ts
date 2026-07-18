@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { FooterComponent } from './components/footer/footer.component';
 import { HeaderComponent } from './components/header/header.component';
 import { PromoBannerComponent } from './components/promo-banner/promo-banner.component';
+import { CanonicalService } from './services/canonical.service';
 
 @Component({
     selector: 'blog-root',
@@ -14,4 +15,8 @@ import { PromoBannerComponent } from './components/promo-banner/promo-banner.com
     <blog-footer />
   `
 })
-export class AppComponent {}
+export class AppComponent {
+  constructor() {
+    inject(CanonicalService).init();
+  }
+}

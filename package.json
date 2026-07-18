@@ -10,7 +10,7 @@
     "dev": "ng serve",
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build && node scripts/fix-sitemap.mjs",
     "watch": "ng build --watch",
     "test": "ng test"
   },

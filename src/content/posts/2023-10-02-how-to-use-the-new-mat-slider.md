@@ -5,7 +5,7 @@ subtitle: "In this post, I’m going to talk about one of Angular Material’s c
 image: how-to-use-the-new-mat-slider-1.png
 categories: angular-material
 tags: material-fundamentals, mat-slider, range-component, ngconf
-canonical: https://medium.com/ngconf/how-to-use-the-new-mat-slider-20fa9fc715e3
+originalUrl: https://medium.com/ngconf/how-to-use-the-new-mat-slider-20fa9fc715e3
 ---
 
 In this post, I’m going to talk about one of Angular Material’s components, which was rewritten to be more in line with Google’s Material Design Specification for Web Components (MDC).

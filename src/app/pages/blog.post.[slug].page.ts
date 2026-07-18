@@ -1,6 +1,6 @@
 import { MarkdownComponent, injectContent } from '@analogjs/content';
 import { AsyncPipe, DatePipe } from '@angular/common';
-import { Component, DOCUMENT, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
@@ -43,6 +43,14 @@ import { postTags, tagLink } from '../utils/tags';
       <analog-markdown [content]="post.content" />
 
       <footer class="post__foot">
+        @if (post.attributes.originalUrl) {
+        <p class="post__orig">
+          Originally published on
+          <a [href]="post.attributes.originalUrl" rel="nofollow" target="_blank"
+            >Medium ↗</a
+          >.
+        </p>
+        }
         <a routerLink="/blog" class="linkbtn btn-ghost">← All posts</a>
       </footer>
     </article>
@@ -93,11 +101,18 @@ import { postTags, tagLink } from '../utils/tags';
         padding-top: 24px;
         border-top: 1px solid var(--border);
       }
+      .post__orig {
+        margin: 0 0 20px;
+        font-size: 0.9rem;
+        color: var(--fg-muted);
+      }
+      .post__orig a {
+        color: var(--accent-ink);
+      }
     `,
   ],
 })
 export default class BlogPostComponent {
-  private doc = inject(DOCUMENT);
   private title = inject(Title);
 
   readonly post$ = injectContent<PostAttributes>({
@@ -109,26 +124,12 @@ export default class BlogPostComponent {
   readonly tagLink = tagLink;
 
   constructor() {
-    // Set the page <title> and a canonical link (e.g. to the original Medium
-    // post) so prerendered pages carry the right SEO metadata.
+    // The self-referencing canonical is handled globally by CanonicalService;
+    // here we just set the per-post <title>. (Posts are cross-posted to Medium
+    // but anglebrackets.dev is the canonical home — see originalUrl for
+    // attribution.)
     this.post$.pipe(takeUntilDestroyed()).subscribe((post) => {
       this.title.setTitle(`${post.attributes.title} — anglebrackets`);
-      this.setCanonical(post.attributes.canonical);
     });
-  }
-
-  private setCanonical(href?: string): void {
-    const head = this.doc.head;
-    let link = head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!href) {
-      link?.remove();
-      return;
-    }
-    if (!link) {
-      link = this.doc.createElement('link');
-      link.setAttribute('rel', 'canonical');
-      head.appendChild(link);
-    }
-    link.setAttribute('href', href);
   }
 }

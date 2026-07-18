@@ -5,7 +5,7 @@ subtitle: "Experimental — This is intended for use in non-production appli
 image: signal-forms-1.png
 categories: angular-material
 tags: signal-forms, angular
-canonical: https://anglebrackets-dev.medium.com/signal-forms-4c4c647d1e6a
+originalUrl: https://anglebrackets-dev.medium.com/signal-forms-4c4c647d1e6a
 ---
 
 _Signal Forms — An Introduction_

@@ -5,7 +5,7 @@ subtitle: "I’ve started to look into Signals as this seems to be the hot topic
 image: angular-signals-1.png
 categories: angular
 tags: typescript, signal
-canonical: https://medium.com/ngconf/angular-signals-cd2010bacb3e
+originalUrl: https://medium.com/ngconf/angular-signals-cd2010bacb3e
 ---
 
 _Photo by [David Guenther](https://unsplash.com/@daguenther?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)_
