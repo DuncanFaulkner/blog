@@ -5,7 +5,7 @@ subtitle: "This is a follow up post on Signal Forms I wrote back in October 2025
 image: signal-forms-series-part-1-part-2-this-post-1.png
 categories: signal
 tags: typescript, angular
-canonical: https://anglebrackets-dev.medium.com/this-is-a-follow-up-post-on-signal-forms-i-wrote-back-in-october-2025-which-you-can-find-medium-or-e8bedd7bca79
+originalUrl: https://anglebrackets-dev.medium.com/this-is-a-follow-up-post-on-signal-forms-i-wrote-back-in-october-2025-which-you-can-find-medium-or-e8bedd7bca79
 ---
 
 **Signal Forms Series** — [Part 1](https://medium.com/@anglebrackets-dev/signal-forms-4c4c647d1e6a) | [Part 2](https://medium.com/@anglebrackets-dev/this-is-a-follow-up-post-on-signal-forms-i-wrote-back-in-october-2025-which-you-can-find-medium-or-e8bedd7bca79) (this post)

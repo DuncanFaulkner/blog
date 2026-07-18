@@ -5,7 +5,7 @@ subtitle: "I’ve always been sure that when it comes to using Reactive Forms I 
 image: passing-form-groups-to-child-components-1.png
 categories: reactive-forms
 tags: formgroup, typescript, angular
-canonical: https://anglebrackets-dev.medium.com/passing-form-groups-to-child-components-2b2bb2dd45da
+originalUrl: https://anglebrackets-dev.medium.com/passing-form-groups-to-child-components-2b2bb2dd45da
 ---
 
 I’ve always been sure that when it comes to using Reactive Forms I know how to set these up, after all I’ve created more than I can remember, and most of the time this is straight forward.

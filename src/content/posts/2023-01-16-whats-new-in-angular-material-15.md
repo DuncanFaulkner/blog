@@ -5,7 +5,7 @@ subtitle: "In November 2022, the Angular team released version 15 of Angular, an
 image: whats-new-in-angular-material-15-1.png
 categories: typescript
 tags: components, angular-material, angular, material-design
-canonical: https://medium.com/ngconf/whats-new-in-angular-material-15-a196e606a33
+originalUrl: https://medium.com/ngconf/whats-new-in-angular-material-15-a196e606a33
 ---
 
 In November 2022, the Angular team released version 15 of Angular, and alongside that, they also released Angular Material version 15. This post looks at what’s new and what’s changed in Angular Material v15.

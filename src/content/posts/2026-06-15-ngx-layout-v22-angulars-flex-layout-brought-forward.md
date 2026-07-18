@@ -5,7 +5,7 @@ subtitle: "When Angular retired @angular/flex-layout, a lot of production apps w
 image: ngx-layout-v22-angulars-flex-layout-brought-forward-1.png
 categories: flex-layout
 tags: angular-material, angular
-canonical: https://anglebrackets-dev.medium.com/ngx-layout-v22-angulars-flex-layout-brought-forward-1fb424c8430d
+originalUrl: https://anglebrackets-dev.medium.com/ngx-layout-v22-angulars-flex-layout-brought-forward-1fb424c8430d
 ---
 
 **The community successor to** **@angular/flex-layout is now current with Angular 22 — and a few long-standing rough edges are finally gone.**

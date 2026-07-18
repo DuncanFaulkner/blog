@@ -5,7 +5,7 @@ subtitle: "Back in October 2022, The Angular team decided to deprecate the Angul
 image: a-new-layout-ahead-1.png
 categories: ngconf
 tags: ngx-layout, angular-flex-layout, angular
-canonical: https://medium.com/ngconf/a-new-layout-ahead-bb2b5e6c2abb
+originalUrl: https://medium.com/ngconf/a-new-layout-ahead-bb2b5e6c2abb
 ---
 
 _Photo by [Krzysztof Hepner](https://unsplash.com/@nsx_2000?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)_
